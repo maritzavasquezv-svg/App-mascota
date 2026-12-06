@@ -138,7 +138,7 @@ export default function Onboarding() {
             <div className="reco">
               {r.foto ? <img className="foto-redonda" src={r.foto} alt={nombre} /> : <div className="foto-redonda"><Dog size={44} /></div>}
               <h1>{t("No lo estás haciendo mal", "You're not doing it wrong", "Você não está fazendo errado")}</h1>
-              <p>{t("Nadie te explicó qué es ", "Nobody explained what's ", "Ninguém te explicou o que é ")}<b>{t("normal", "normal", "normal")}</b>{t(" en las primeras semanas con un perro nuevo.", " in the first weeks with a new dog.", " nas primeiras semanas com um cão novo.")}</p>
+              <p>{t("Nadie te explicó qué es ", "Nobody explained what's ", "Ninguém te explicou o que é ")}<b>{t("normal", "normal", "normal")}</b>{t(" para tu perro: ni cuánto debe jugar, ni qué comer, ni cuándo preocuparse.", " for your dog: how much to play, what to eat, or when to worry.", " para o seu cão: quanto brincar, o que comer ou quando se preocupar.")}</p>
               <p>{t("Por eso Google te confunde: ", "That's why Google confuses you: ", "Por isso o Google te confunde: ")}<b>{t("cada página habla de otro perro", "every page talks about a different dog", "cada página fala de outro cão")}</b>{t(". Kopeet habla de ", ". Kopeet talks about ", ". O Kopeet fala de ")}<b>{nombre}</b>.</p>
             </div>
             <div className="espacio" />

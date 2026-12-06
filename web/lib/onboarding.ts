@@ -42,6 +42,12 @@ export const PREOCUPACIONES = [
   "Su primera vacuna",
   "No sé qué edad tiene",
   "¿Cuánto tarda en adaptarse?",
+  // Temas de los videos de diciembre 2026: quien llega desde un anuncio encuentra su problema en la lista.
+  "Tiene mucha energía o rompe cosas",
+  "Pelea con otro perro de la casa",
+  "Quiero darle comida casera",
+  "Se rasca mucho",
+  "Quiero viajar o salir con él",
 ];
 const TRAD_PREOCUPACIONES: Record<string, [en: string, pt: string]> = {
   "Vomita o tiene diarrea": ["Vomiting or diarrhea", "Vômito ou diarreia"],
@@ -52,6 +58,11 @@ const TRAD_PREOCUPACIONES: Record<string, [en: string, pt: string]> = {
   "Su primera vacuna": ["First vaccine", "Primeira vacina"],
   "No sé qué edad tiene": ["Not sure how old it is", "Não sei a idade"],
   "¿Cuánto tarda en adaptarse?": ["How long to settle in?", "Quanto tempo para se adaptar?"],
+  "Tiene mucha energía o rompe cosas": ["Too much energy or chews things", "Tem muita energia ou destrói coisas"],
+  "Pelea con otro perro de la casa": ["Fights with another dog at home", "Briga com outro cão da casa"],
+  "Quiero darle comida casera": ["I want to give homemade food", "Quero dar comida caseira"],
+  "Se rasca mucho": ["Scratches a lot", "Se coça muito"],
+  "Quiero viajar o salir con él": ["I want to travel or go out with my dog", "Quero viajar ou passear com ele"],
 };
 export const preocupacion = (p: string, idioma: Idioma = "es") =>
   idioma === "es" ? p : TRAD_PREOCUPACIONES[p]?.[idioma === "en" ? 0 : 1] ?? p;

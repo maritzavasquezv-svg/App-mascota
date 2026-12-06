@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Bell, Check, CreditCard, Lock, ShieldCheck, X } from "lucide-react";
+import { ArrowLeft, Check, Lock, ShieldCheck, X } from "lucide-react";
 import { HORAS, contarRespuestas, etiquetaEdad, etiquetaOrigen, fechasPrueba, leer, minutosEjercicio, nombreDe, preocupacion, type Respuestas } from "@/lib/onboarding";
 import { useT } from "@/lib/i18n";
 import SelectorIdioma from "@/components/SelectorIdioma";
 import { registrarEvento } from "@/lib/eventos";
-import { PERROS_FAMILIAR, PLANES, nombrePlan, precio, type PlanId } from "@/lib/planes";
+import { PERROS_FAMILIAR, PLANES, aproxCLP, enChile, nombrePlan, precio, type PlanId } from "@/lib/planes";
 
 
 export default function Paywall() {
@@ -17,7 +17,9 @@ export default function Paywall() {
   const [r] = useState<Respuestas>(() => leer());
   const [pantalla, setPantalla] = useState(1);
   const [familiar, setFamiliar] = useState(false);
-  const [periodo, setPeriodo] = useState<"anual" | "mensual">("anual");
+  const [periodo, setPeriodo] = useState<"anual" | "mensual">("mensual");
+  const chile = enChile() && idioma === "es"; // el paywall se muestra solo en el navegador (SoloCliente)
+  const clp = (usd: number) => (chile ? <small className="clp">{t(`aprox. ${aproxCLP(usd)} pesos`, "", "")}</small> : null);
   const plan: PlanId = familiar ? `familiar_${periodo}` : periodo;
   const pAnual = PLANES[familiar ? "familiar_anual" : "anual"], pMensual = PLANES[familiar ? "familiar_mensual" : "mensual"];
   const [hoy] = useState(() => new Date());
@@ -37,7 +39,7 @@ export default function Paywall() {
   const cabeza = (
     <div className="cabeza">
       {pantalla > 1
-        ? <button className="atras" onClick={() => setPantalla((p) => p - 1)} aria-label={t("Volver", "Back", "Voltar")}><ArrowLeft size={18} /></button>
+        ? <button className="atras" onClick={() => setPantalla(1)} aria-label={t("Volver", "Back", "Voltar")}><ArrowLeft size={18} /></button>
         : null}
       <img src="/marca/isotipo-kopeet-180.png" alt="" /><b>Kopeet</b>
       <SelectorIdioma />
@@ -81,19 +83,8 @@ export default function Paywall() {
               ? t("Hecho con tus 6 respuestas.", "Made with your 6 answers.", "Feito com suas 6 respostas.")
               : t(`Hecho con ${contarRespuestas(r)} de tus 6 respuestas. Completa el resto después en la app.`, `Made with ${contarRespuestas(r)} of your 6 answers. Fill in the rest later in the app.`, `Feito com ${contarRespuestas(r)} das suas 6 respostas. Complete o resto depois no app.`)}</p>
             <div className="espacio" />
-            <button className="cta" onClick={() => setPantalla(2)}>{t("Ver cómo empezar", "See how to start", "Ver como começar")}</button>
-          </>)}
-
-          {pantalla === 2 && (<>
-            <h1>{t("Así funcionan tus ", "How your ", "Assim funcionam seus ")}<em>{t("7 días gratis", "7 free days", "7 dias grátis")}</em>{t("", " work", "")}</h1>
-            <div className="linea">
-              <div className="hito on"><span className="ic"><Check size={16} /></span><div><b>{t("Hoy", "Today", "Hoje")} · {fechas.hoy}</b><p>{t(`Acceso completo al plan ${quien}.`, `Full access to ${quien} plan.`, `Acesso completo ao plano ${quien}.`)}</p></div></div>
-              <div className="hito"><span className="ic"><Bell size={16} /></span><div><b>{fechas.aviso}</b><p>{t("Último buen momento para decidir: si no te sirve, cancela en Hotmart.", "A good moment to decide: if it isn't for you, cancel in Hotmart.", "Bom momento para decidir: se não servir, cancele na Hotmart.")}</p></div></div>
-              <div className="hito"><span className="ic"><CreditCard size={16} /></span><div><b>{fechas.cobro}</b><p>{t("Se cobra el plan que elijas. Cancela antes y no pagas nada.", "The plan you choose is charged. Cancel before and you pay nothing.", "É cobrado o plano que você escolher. Cancele antes e não paga nada.")}</p></div></div>
-            </div>
-            <div className="garantia"><ShieldCheck size={26} /><div><b>{t("Garantía Hotmart de 15 días", "15-day Hotmart guarantee", "Garantia Hotmart de 15 dias")}</b><span>{t("Si no te sirve, te devolvemos el dinero.", "If it doesn't help, we refund your money.", "Se não servir, devolvemos seu dinheiro.")}</span></div></div>
-            <div className="espacio" />
-            <button className="cta" onClick={() => setPantalla(3)}>{t("Elegir mi plan", "Choose my plan", "Escolher meu plano")}</button>
+            <button className="cta" onClick={() => setPantalla(3)}>{t("Empezar mis 7 días gratis", "Start my 7 free days", "Começar meus 7 dias grátis")}</button>
+            <p className="letra" style={{ textAlign: "center" }}>{t("Sin tarjeta. Solo tu correo.", "No card. Just your email.", "Sem cartão. Só seu e-mail.")}</p>
           </>)}
 
           {pantalla === 3 && (<>
@@ -111,21 +102,20 @@ export default function Paywall() {
               <button className="plan" role="radio" aria-checked={periodo === "anual"} onClick={() => setPeriodo("anual")}>
                 <span className="tag">{t("Mejor valor", "Best value", "Melhor valor")}</span>
                 <div className="txt"><b>{t("Anual", "Yearly", "Anual")}</b><span>{t(`Se cobra ${precio(pAnual.total, idioma)} al año · ahorras ${pAnual.ahorro}%`, `Billed ${precio(pAnual.total, idioma)} per year · save ${pAnual.ahorro}%`, `Cobrado ${precio(pAnual.total, idioma)} por ano · economize ${pAnual.ahorro}%`)}</span></div>
-                <div className="pr"><strong>{precio(pAnual.porMes, idioma)}</strong>{t("al mes", "per month", "por mês")}</div><span className="radio" />
+                <div className="pr"><strong>{precio(pAnual.porMes, idioma)}</strong>{t("al mes", "per month", "por mês")}{clp(pAnual.porMes)}</div><span className="radio" />
               </button>
               <button className="plan" role="radio" aria-checked={periodo === "mensual"} onClick={() => setPeriodo("mensual")}>
                 <div className="txt"><b>{t("Mensual", "Monthly", "Mensal")}</b><span>{t("Se cobra cada mes", "Billed every month", "Cobrado todo mês")}</span></div>
-                <div className="pr"><strong>{precio(pMensual.total, idioma)}</strong>{t("al mes", "per month", "por mês")}</div><span className="radio" />
+                <div className="pr"><strong>{precio(pMensual.total, idioma)}</strong>{t("al mes", "per month", "por mês")}{clp(pMensual.total)}</div><span className="radio" />
               </button>
             </div>
             <div className="espacio" />
-            <Link className="cta azul" href={`/crear-cuenta?plan=${plan}`} onClick={() => registrarEvento("plan_elegido", { plan })}>{t(`Empezar el plan ${quien} gratis`, `Start ${quien} plan for free`, `Começar o plano ${quien} grátis`)}</Link>
+            <Link className="cta azul" href={`/crear-cuenta?plan=${plan}`} onClick={() => registrarEvento("plan_elegido", { plan })}>{t("Empezar gratis, sin tarjeta", "Start free, no card", "Começar grátis, sem cartão")}</Link>
             <p className="letra">
-              <b>{t("Hoy no pagas nada.", "You pay nothing today.", "Hoje você não paga nada.")}</b>{" "}
-              {t(`El ${fechas.cobro} se cobra ${precio(PLANES[plan].total, idioma)} (${nombrePlan(plan, "es").toLowerCase()}).`,
-                `On ${fechas.cobro} you're charged ${precio(PLANES[plan].total, idioma)} (${nombrePlan(plan, "en").toLowerCase()}).`,
-                `Em ${fechas.cobro} é cobrado ${precio(PLANES[plan].total, idioma)} (${nombrePlan(plan, "pt").toLowerCase()}).`)}{" "}
-              {t("Se renueva automáticamente; cancela cuando quieras.", "Renews automatically; cancel anytime.", "Renova automaticamente; cancele quando quiser.")}
+              <b>{t("Hoy no pagas nada y no te pedimos tarjeta.", "You pay nothing today and we don't ask for a card.", "Hoje você não paga nada e não pedimos cartão.")}</b>{" "}
+              {t(`Usas Kopeet completo hasta el ${fechas.cobro}. Ese día eliges si quieres seguir con el plan ${nombrePlan(plan, "es").toLowerCase()} (${precio(PLANES[plan].total, idioma)}); si no, no pasa nada.`,
+                `You use all of Kopeet until ${fechas.cobro}. That day you choose whether to continue with the ${nombrePlan(plan, "en").toLowerCase()} plan (${precio(PLANES[plan].total, idioma)}); if not, nothing happens.`,
+                `Você usa o Kopeet completo até ${fechas.cobro}. Nesse dia escolhe se quer continuar com o plano ${nombrePlan(plan, "pt").toLowerCase()} (${precio(PLANES[plan].total, idioma)}); se não, nada acontece.`)}
             </p>
             <p className="garantia-mini"><ShieldCheck size={15} /> {t("Garantía Hotmart de 15 días", "15-day Hotmart guarantee", "Garantia Hotmart de 15 dias")}</p>
             <button className="secundario" onClick={salir}>{t("Ahora no", "Not now", "Agora não")}</button>

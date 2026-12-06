@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, ArrowLeft, Languages, LogOut, Trash2 } from "lucide-react";
 import { crearCliente } from "@/lib/supabase/cliente";
-import { usePlan } from "@/components/app/AvisoPlan";
+import { diasRestantes, usePlan } from "@/components/app/AvisoPlan";
 import { useT } from "@/lib/i18n";
 import SelectorIdioma from "@/components/SelectorIdioma";
 import { nombrePlan, PLANES, precio, esPlan } from "@/lib/planes";
@@ -28,7 +28,7 @@ export default function Cuenta() {
   const palabra = t("BORRAR", "DELETE", "APAGAR");
   const [yaCancele, setYaCancele] = useState(false);
   // Suscripción pagada y activa en Hotmart (no cuenta el acceso de cortesía ni la administradora): se pide confirmar que la canceló.
-  const pagaSuscripcion = Boolean(estadoPlan?.activo && !estadoPlan.admin && estadoPlan.plan !== "cortesia");
+  const pagaSuscripcion = Boolean(estadoPlan?.activo && !estadoPlan.admin && !estadoPlan.prueba && estadoPlan.plan !== "cortesia");
 
   useEffect(() => {
     const supabase = crearCliente();
@@ -70,6 +70,7 @@ export default function Cuenta() {
   }
 
   const estado = !estadoPlan ? "…" : estadoPlan.admin ? t("Administradora", "Administrator", "Administradora")
+    : estadoPlan.prueba ? t(`Prueba gratis · quedan ${diasRestantes(estadoPlan.vence)} días`, `Free trial · ${diasRestantes(estadoPlan.vence)} days left`, `Teste grátis · faltam ${diasRestantes(estadoPlan.vence)} dias`)
     : estadoPlan.activo ? t("Activa ✓", "Active ✓", "Ativa ✓") : estadoPlan.estado ? estadoPlan.estado : t("Sin activar", "Not active", "Não ativada");
 
   return (

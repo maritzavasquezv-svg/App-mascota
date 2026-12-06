@@ -10,7 +10,7 @@ import { registrarEvento } from "@/lib/eventos";
 import { PLANES, PLANES_ID, nombrePlan, precio, resumenPlan, type PlanId } from "@/lib/planes";
 import "../flujo.css";
 
-interface Datos { activo: boolean; elegido: PlanId | null; pagar: Record<PlanId, string | null> }
+interface Datos { activo: boolean; prueba?: boolean; elegido: PlanId | null; pagar: Record<PlanId, string | null> }
 
 export default function Pagar() {
   const router = useRouter();
@@ -28,7 +28,7 @@ export default function Pagar() {
       return r.ok ? r.json() : null;
     }).then((x: Datos | null) => {
       if (!vivo || !x) return;
-      if (x.activo) { router.replace("/inicio"); return; }
+      if (x.activo && !x.prueba) { router.replace("/inicio"); return; }
       setD(x);
       setCobro(new Date(Date.now() + 7 * 864e5).toLocaleDateString({ es: "es-CL", en: "en-US", pt: "pt-BR" }[idioma], { day: "numeric", month: "long" }));
       if (x.elegido) setPlan(x.elegido);

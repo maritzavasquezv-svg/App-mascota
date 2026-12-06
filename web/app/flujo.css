@@ -152,3 +152,6 @@
 .flujo .tipo-plan button span { font-size: 11.5px; }
 .flujo .tipo-plan button[aria-checked="true"] { background: #fff; color: var(--ink, #0f1b3d); box-shadow: 0 1px 4px rgb(15 27 61 / .12); }
 .flujo .tipo-plan button[aria-checked="true"] b { color: var(--accent, #2f6bff); }
+
+/* Referencia en pesos para quien entra desde Chile (paywall). */
+.plan .pr .clp { display: block; font-size: 12px; font-weight: 500; opacity: .7; margin-top: 2px; white-space: nowrap; }

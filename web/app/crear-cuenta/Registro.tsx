@@ -15,7 +15,7 @@ export default function Registro() {
   const router = useRouter();
   const { t, idioma } = useT();
   const pedido = useSearchParams().get("plan");
-  const plan: PlanId = esPlan(pedido) ? pedido : "anual";
+  const plan: PlanId = esPlan(pedido) ? pedido : "mensual";
   const [r] = useState(() => leer());
   const [correo, setCorreo] = useState("");
   const [clave, setClave] = useState("");
@@ -63,7 +63,7 @@ export default function Registro() {
     setEnviando(false);
     if (error) { setError(traducirError(error.message)); return; }
     registrarEvento("cuenta_creada", { plan });
-    if (data.session) { router.push("/entrar?error=enlace"); return; }
+    if (data.session) { router.push("/inicio"); return; } // sin confirmación de correo: entra directo a sus 7 días gratis
     else setRevisaCorreo(true);
   }
 
@@ -89,7 +89,7 @@ export default function Registro() {
       <div className="barra"><Link className="atras" href="/plan" aria-label={t("Volver", "Back", "Voltar")}><ArrowLeft size={18} /></Link><span style={{ flex: 1 }} /><SelectorIdioma /></div>
       <form className="cuerpo entra" onSubmit={crear} noValidate>
         <h1>{t("Crea tu cuenta para guardar el plan de ", "Create your account to save ", "Crie sua conta para salvar o plano de ")}<em>{nombre}</em>{t("", "'s plan", "")}</h1>
-        <p className="sub">{t("Plan elegido: ", "Chosen plan: ", "Plano escolhido: ")}<b>{resumenPlan(plan, idioma)}</b>. {t("Hoy no pagas nada: Hotmart pide tu tarjeta, pero no cobra durante los 7 días gratis.", "You pay nothing today: Hotmart asks for your card, but charges nothing during the 7 free days.", "Hoje você não paga nada: a Hotmart pede seu cartão, mas não cobra nada nos 7 dias grátis.")}</p>
+        <p className="sub"><b>{t("7 días gratis, sin tarjeta.", "7 days free, no card.", "7 dias grátis, sem cartão.")}</b> {t("Solo tu correo y una contraseña. Al final de la prueba eliges si quieres seguir", "Just your email and a password. At the end of the trial you choose whether to continue", "Só seu e-mail e uma senha. No fim do teste você escolhe se quer continuar")} ({resumenPlan(plan, idioma)}).</p>
         <label className="etiqueta" htmlFor="correo">{t("Correo", "Email", "E-mail")}</label>
         <input id="correo" className="campo chico" type="email" autoComplete="email" required value={correo} onChange={(e) => setCorreo(e.target.value)} placeholder={t("tu@correo.com", "you@email.com", "voce@email.com")} />
         <label className="etiqueta" htmlFor="clave">{t("Contraseña", "Password", "Senha")}</label>
@@ -97,9 +97,9 @@ export default function Registro() {
         <label className="check">
           <input type="checkbox" checked={terminos} onChange={(e) => setTerminos(e.target.checked)} />
           <span>{t("Acepto los ", "I accept the ", "Aceito os ")}<Link href={legal("/terminos")} target="_blank">{t("Términos", "Terms", "Termos")}</Link>{t(" y la ", " and the ", " e a ")}<Link href={legal("/privacidad")} target="_blank">{t("Política de privacidad", "Privacy Policy", "Política de Privacidade")}</Link>{t(
-            ", declaro tener 18 años o más y acepto que mis datos se guarden en Brasil y la IA los procese en EE. UU.",
-            ", confirm I am 18 or older, and agree that my data is stored in Brazil and processed by AI in the USA.",
-            ", declaro ter 18 anos ou mais e aceito que meus dados sejam guardados no Brasil e processados pela IA nos EUA.")}</span>
+            ", declaro tener 18 años o más y acepto que mis datos se guarden protegidos en servidores de Brasil y que el asistente con IA funcione desde EE. UU.",
+            ", confirm I am 18 or older, and agree that my data is stored securely on servers in Brazil and that the AI assistant runs from the USA.",
+            ", declaro ter 18 anos ou mais e aceito que meus dados sejam guardados com segurança em servidores no Brasil e que o assistente com IA funcione a partir dos EUA.")}</span>
         </label>
         <label className="check">
           <input type="checkbox" checked={novedades} onChange={(e) => setNovedades(e.target.checked)} />
@@ -107,7 +107,7 @@ export default function Registro() {
         </label>
         {error && <p className="error" role="alert">{error}</p>}
         <div className="espacio" />
-        <button className="cta azul" type="submit" disabled={enviando}>{enviando ? t("Creando tu cuenta…", "Creating your account…", "Criando sua conta…") : t("Crear mi cuenta", "Create my account", "Criar minha conta")}</button>
+        <button className="cta azul" type="submit" disabled={enviando}>{enviando ? t("Creando tu cuenta…", "Creating your account…", "Criando sua conta…") : t("Empezar mis 7 días gratis", "Start my 7 free days", "Começar meus 7 dias grátis")}</button>
         <Link className="secundario" href="/entrar">{t("Ya tengo cuenta", "I already have an account", "Já tenho conta")}</Link>
       </form>
     </>

@@ -28,7 +28,8 @@ export default function AuthListo() {
     }
     crearCliente().auth.setSession({ access_token: access, refresh_token: refresh }).then(({ error }) => {
       if (error) { setError("sesion"); return; }
-      router.replace(tipo === "recovery" ? "/nueva-clave" : tipo === "signup" ? "/pagar" : "/inicio");
+      // Al confirmar la cuenta entra directo a la app: los 7 días gratis empiezan solos, sin tarjeta.
+      router.replace(tipo === "recovery" ? "/nueva-clave" : "/inicio");
       router.refresh();
     });
   }, [router]);

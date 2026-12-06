@@ -243,3 +243,7 @@ footer .aviso{background:#fff;border-radius:14px;padding:12px 14px;font-size:12.
 .aviso-cookies-bt button { font: inherit; font-size: 14px; font-weight: 700; border-radius: 12px; padding: 10px; min-height: 44px; cursor: pointer; border: 2px solid #fff; background: #fff; color: #0f1b3d; }
 .aviso-cookies-bt button:focus-visible { outline: 3px solid #9cc0ff; outline-offset: 2px; }
 .boton-legal { font: inherit; font-weight: 600; color: #2f6bff; background: none; border: 1px solid #2f6bff; border-radius: 10px; padding: 6px 12px; cursor: pointer; }
+
+/* Enlace a Kopeet Gatos bajo el botón principal (dic 2026). */
+.lp .gatos-link { margin-top: 14px; font-size: 15px; color: var(--muted); }
+.lp .gatos-link a { color: var(--accent); font-weight: 600; text-decoration: none; }

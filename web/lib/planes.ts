@@ -20,6 +20,19 @@ export function precio(n: number, i: Idioma): string {
   return i === "en" ? `US$${s}` : i === "pt" ? `US$ ${s.replace(".", ",")}` : `US$${s.replace(".", ",")}`;
 }
 
+/**
+ * Referencia en pesos chilenos para quien entra desde Chile (Hotmart cobra en pesos con su propio cambio:
+ * el 6 dic 2026 mostraba $7.624 por US$6,99, unos $1.090 por dólar). Es aproximado y se muestra como tal.
+ */
+export const CLP_POR_USD = 1090;
+export function enChile(): boolean {
+  if (typeof window === "undefined") return false;
+  try { return ["America/Santiago", "America/Punta_Arenas"].includes(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch { return false; }
+}
+export function aproxCLP(usd: number): string {
+  return `$${(Math.round((usd * CLP_POR_USD) / 100) * 100).toLocaleString("es-CL")}`;
+}
+
 export function nombrePlan(p: PlanId | string | null | undefined, i: Idioma): string {
   switch (p) {
     case "anual": return tr(i, "Individual anual", "Individual yearly", "Individual anual");
