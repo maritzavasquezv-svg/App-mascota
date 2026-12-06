@@ -44,7 +44,7 @@ Se paga con Hotmart, con tarjeta u otros medios según tu país. Tienes 7 días 
 Son 7 días gratis y no te pedimos tarjeta. Respondes 6 preguntas y listo.
 
 *(Antes decía: "¡Aquí está! 🐾 Crea el plan de tu perro gratis en 2 minutos: app-mascota-navy.vercel.app/?origen=instagram — 7 días sin costo y cancelas cuando quieras.")*
-*(Ojo: "sin tarjeta" vale para Kopeet perros desde que se publique este cambio. Kopeet Gatos todavía pide tarjeta hasta hacerle el mismo cambio.)*
+*(Desde el 6 dic 2026 las dos apps, perros y gatos, dan los 7 días sin tarjeta.)*
 
 ### 4. Respuesta a la palabra clave "COMPRAR"
 ¡Genial! 🐶 Así de fácil:
@@ -89,7 +89,7 @@ Sí. Es para todos los gatos de interior: mestizos, adoptados, gatitos, adultos 
 Se paga con Hotmart, con tarjeta u otros medios según tu país. Tienes 7 días gratis y 15 días de garantía. Escribe COMPRAR y te explico cómo empezar.
 
 ### 3. Respuesta a la palabra clave "PLAN" (comentarios y mensajes)
-¡Aquí está! 🐾 Crea el plan de tu gato gratis en 2 minutos: kopeet-gatos.vercel.app/?origen=instagram — 7 días sin costo y cancelas cuando quieras.
+Usa la misma respuesta nueva de PLAN de arriba (sección 3 de Kopeet): sirve para perro y gato.
 
 ### 4. Respuesta a la palabra clave "COMPRAR"
 ¡Genial! 🐱 Así de fácil:
