@@ -55,7 +55,21 @@ returns jsonb language sql stable security definer set search_path to '' as $$
        and privado.fecha_hotmart(v.payload #>> '{data,purchase,date_next_charge}') between now() and now() + interval '3 days'
      order by v.email, v.fecha desc
   ),
-  todos as (select * from fallidos union all select * from pruebas)
+  -- Seguimiento de los 7 días gratis (14 dic 2026): correos el día 1, 3 y 6 a quien se registró y aún no paga.
+  -- Solo para cuentas creadas desde "seguimiento_desde" (privado.secretos); sin esa fecha no se envía nada.
+  desde as (select (select valor from privado.secretos where clave = 'seguimiento_desde')::timestamptz f),
+  seguimiento as (
+    select 'seguimiento_d' || d.dia || ':' || u.id clave, lower(u.email) email, 'seguimiento_d' || d.dia tipo,
+           jsonb_build_object('fin', u.created_at + interval '7 days') datos
+      from auth.users u
+      cross join (values (1), (3), (6)) d(dia)
+     where (select f from desde) is not null and u.created_at >= (select f from desde)
+       and u.email is not null and u.email !~* '@example\.com$'
+       and now() between u.created_at + make_interval(days => d.dia) and u.created_at + make_interval(days => d.dia) + interval '20 hours'
+       and not exists (select 1 from public.suscripciones s where lower(s.email) = lower(u.email) and s.estado = 'activa')
+       and not exists (select 1 from public.accesos_manuales a where lower(a.email) = lower(u.email))
+  ),
+  todos as (select * from fallidos union all select * from pruebas union all select * from seguimiento)
   select jsonb_build_object(
     'usuario', (select usuario from cfg), 'clave', (select clave from cfg),
     'correos', coalesce((select jsonb_agg(jsonb_build_object('clave', t.clave, 'email', t.email, 'tipo', t.tipo, 'datos', t.datos,
