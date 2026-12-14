@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, MailCheck } from "lucide-react";
-import { crearClienteCorreos } from "@/lib/supabase/cliente";
+import { crearCliente, crearClienteCorreos } from "@/lib/supabase/cliente";
 import { leer, nombreDe } from "@/lib/onboarding";
 import { guardarPendiente, type Consentimiento } from "@/lib/registro";
 import { useT } from "@/lib/i18n";
@@ -63,7 +63,15 @@ export default function Registro() {
     setEnviando(false);
     if (error) { setError(traducirError(error.message)); return; }
     registrarEvento("cuenta_creada", { plan });
-    if (data.session) { router.push("/inicio"); return; } // sin confirmación de correo: entra directo a sus 7 días gratis
+    if (data.session) {
+      // Sin confirmación de correo: la sesión llega aquí. El cliente de correos no la guarda,
+      // así que se guarda con el cliente normal (cookies) para que /inicio la reconozca.
+      const { error: errSesion } = await crearCliente().auth.setSession({ access_token: data.session.access_token, refresh_token: data.session.refresh_token });
+      if (errSesion) { router.push("/entrar"); return; }
+      router.replace("/inicio");
+      router.refresh();
+      return;
+    }
     else setRevisaCorreo(true);
   }
 

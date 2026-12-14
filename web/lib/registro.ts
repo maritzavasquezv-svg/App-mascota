@@ -25,7 +25,15 @@ async function dataUrlABlob(dataUrl: string): Promise<Blob> {
  * Se llama al entrar a /inicio. Si la cuenta todavía no tiene perro ni consentimientos,
  * los crea con lo que la persona respondió (metadatos del registro + datos guardados en el navegador).
  */
-export async function completarRegistro(supabase: SupabaseClient, user: User): Promise<void> {
+// Una sola ejecución a la vez: si /inicio se monta dos veces seguidas (por ejemplo al entrar
+// justo después de crear la cuenta), la segunda espera a la primera y no crea un perro repetido.
+let enCurso: Promise<void> | null = null;
+export function completarRegistro(supabase: SupabaseClient, user: User): Promise<void> {
+  if (!enCurso) enCurso = completarRegistroUnaVez(supabase, user).finally(() => { enCurso = null; });
+  return enCurso;
+}
+
+async function completarRegistroUnaVez(supabase: SupabaseClient, user: User): Promise<void> {
   const meta = (user.user_metadata ?? {}) as { onboarding?: Partial<Respuestas>; plan?: string; consentimientos?: Consentimiento[]; locale?: string; origen?: string | null; nombre?: string };
   const pendiente = leerPendiente();
 
