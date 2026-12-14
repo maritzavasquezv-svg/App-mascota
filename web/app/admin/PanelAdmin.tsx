@@ -565,6 +565,7 @@ function Personas({ d, alCambiar }: { d: Panel; alCambiar: () => void }) {
     </Tarjeta>
 
     <Tarjeta titulo={`Personas (${d.personas.length})`}>
+      <a className="pa-boton" href="/api/admin/clientes" download style={{ display: "inline-block", marginBottom: 10, textDecoration: "none" }}>⬇️ Descargar lista de clientes (Excel)</a>
       <input className="pa-buscar" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por correo o nombre" aria-label="Buscar persona" />
       <div className="pa-personas">
         {lista.map((p) => (
